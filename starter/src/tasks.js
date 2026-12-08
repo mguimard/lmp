@@ -1,20 +1,47 @@
 // TP 1 - Fondamentaux : compléter les règles métier sans manipuler le DOM.
 
+/**
+ * Normalize a given string
+ * 
+ * @param {string} title 
+ * @returns the normalized string
+ * @example
+ * ```js
+ * const clean = normalizeTitle('   hello  world  ') // hello world
+ * ```
+ */
 export function normalizeTitle(title) {
-  // TODO : convertir en texte, supprimer les espaces au début et à la fin,
-  // puis remplacer les suites d'espaces par un seul espace.
-  return String(title ?? '');
+  return String(title ?? '').trim().replace(/\s+/g, ' ');
 }
 
+/**
+ * Push back a task in the given task array
+ * 
+ * @param {Array} tasks the given array
+ * @param {string} title the task title to be added
+ * @param {Date} now the createdAt field date value
+ * @returns a copy of the given array with the new task
+ */
 export function addTask(tasks, title, now = new Date()) {
-  // TODO : normaliser le titre et refuser un titre vide.
-  // La nouvelle tâche doit contenir : id, title, done et createdAt.
-  throw new Error('TODO : implémenter addTask dans le TP 1.');
+  const clean = normalizeTitle(title)
+  if (!clean) throw new Error("Titre obligatoire")
+
+  return [...tasks, {
+    id: crypto.randomUUID(),
+    title: clean,
+    done: false,
+    createdAt: now.toISOString()
+  }]
 }
 
+/**
+ * Counts the tasks that has done: false in the given task array
+ * 
+ * @param {Array} tasks the task array
+ * @returns the count of remaining tasks
+ */
 export function countRemaining(tasks) {
-  // TODO : compter les tâches dont done vaut false.
-  return 0;
+  return tasks.filter(t => !t.done).length;
 }
 
 export function toggleTask(tasks, id) {

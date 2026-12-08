@@ -1,6 +1,5 @@
-import { addTask, countRemaining, filterTasks, removeTask, toggleTask } from './tasks.js';
-import { loadTasks, saveTasks } from './storage.js';
-import { fetchTasks } from './api.js';
+import { loadTasks } from './storage.js';
+import { countRemaining, filterTasks } from './tasks.js';
 
 const state = { tasks: loadTasks(), filter: 'all' };
 const form = document.querySelector('#task-form');
@@ -55,3 +54,23 @@ list.addEventListener('click', event => {
 // TP 5 : enregistrer le Service Worker après avoir créé sw.js.
 
 render();
+
+
+// TP1 tests
+/*
+console.log(normalizeTitle('   Do     this   '))
+console.log(normalizeTitle(null))
+
+try {
+  addTask([], '')
+} catch (err) {
+  console.error(err)
+}
+
+let tasks = addTask([], '  Do   this ')
+
+tasks = addTask(tasks, '  Do   that ')
+console.log(tasks)
+
+console.log(countRemaining(tasks))
+*/
