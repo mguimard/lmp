@@ -1,0 +1,21 @@
+{
+  "name": "taskflow-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/tasks.js && node --check src/storage.js && node --check src/api.js && node --check src/app.js",
+    "build": "webpack --mode production",
+    "build:dev": "webpack --mode development --watch",
+    "serve": "serve . -l 8080"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "babel-loader": "^9.2.1",
+    "core-js": "^3.39.0",
+    "serve": "^14.2.4",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1"
+  }
+}
