@@ -120,26 +120,17 @@ list.addEventListener('click', event => {
 });
 
 
+
 // TP 5 : enregistrer le Service Worker après avoir créé sw.js.
 
 render();
 
+// SSE 
+const sse = new EventSource('http://localhost:8000/api/events')
 
-// TP1 tests
-/*
-console.log(normalizeTitle('   Do     this   '))
-console.log(normalizeTitle(null))
+sse.addEventListener('task-updated', (event) => {
+  const data = JSON.parse(event.data)
+  state.tasks = [...state.tasks, data.task]
+  render()
+})
 
-try {
-  addTask([], '')
-} catch (err) {
-  console.error(err)
-}
-
-let tasks = addTask([], '  Do   this ')
-
-tasks = addTask(tasks, '  Do   that ')
-console.log(tasks)
-
-console.log(countRemaining(tasks))
-*/
