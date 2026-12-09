@@ -1,0 +1,7 @@
+# Créer une tache
+
+curl -s http://localhost:8000/api/tasks -XPOST -H"Content-Type: application/json" -d '{"title": "do that"}'
+
+# Visualiser SSE
+
+curl -N http://localhost:8000/api/events
