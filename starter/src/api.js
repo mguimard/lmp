@@ -1,9 +1,7 @@
-// TP 4 - API et asynchronisme.
-
 export async function fetchTasks(url, signal) {
-  // TODO : appeler url avec fetch et signal.
-  // Vérifier response.ok, parser le JSON et vérifier qu'il s'agit d'un tableau.
-  void url;
-  void signal;
-  throw new Error('TODO : implémenter fetchTasks dans le TP 4.');
+  const response = await fetch(url, { signal })
+  if (!response.ok) throw new Error(`Echec de synchronisation: ${response.status}`)
+  const tasks = await response.json()
+  if (!Array.isArray(tasks)) throw new Error('Réponse API non valide')
+  return tasks;
 }

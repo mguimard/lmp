@@ -1,3 +1,4 @@
+import { fetchTasks } from './api.js';
 import { loadTasks } from './storage.js';
 import { addTask, countRemaining, filterTasks, removeTask, toggleTask } from './tasks.js';
 
@@ -79,8 +80,18 @@ filter.addEventListener('change', event => {
 
 sync.addEventListener('click', async () => {
 
-});
+  sync.disabled = true;
 
+  try {
+    state.tasks = await fetchTasks('http://localhost:8000/api/tasks')
+    render()
+  } catch (err) {
+    status.textContent = err.message
+  } finally {
+    sync.disabled = false
+  }
+
+});
 
 list.addEventListener('click', event => {
   event.preventDefault();
