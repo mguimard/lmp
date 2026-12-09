@@ -45,18 +45,27 @@ export function countRemaining(tasks) {
 }
 
 export function toggleTask(tasks, id) {
-  // TP 2 : retourner un nouveau tableau avec la tâche ciblée inversée.
-  return tasks;
+  return tasks.map((t) => {
+    if (t.id === id) {
+      return { ...t, done: !t.done }
+    } else {
+      return t;
+    }
+  });
 }
 
 export function removeTask(tasks, id) {
-  // TP 2 : retourner un nouveau tableau sans la tâche ciblée.
-  return tasks;
+  return tasks.filter(t => t.id !== id);
 }
 
 export function filterTasks(tasks, filter) {
-  // TP 2 : gérer les filtres all, active et done.
-  return tasks;
+  //filter: all, done, active
+  if (filter === 'all') {
+    return [...tasks]
+  }
+
+  const done = filter === 'done';
+  return tasks.filter(t => t.done === done);
 }
 
 

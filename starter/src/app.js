@@ -1,5 +1,5 @@
 import { loadTasks } from './storage.js';
-import { countRemaining, filterTasks } from './tasks.js';
+import { addTask, countRemaining, filterTasks, removeTask, toggleTask } from './tasks.js';
 
 const state = { tasks: loadTasks(), filter: 'all' };
 const form = document.querySelector('#task-form');
@@ -9,6 +9,11 @@ const filter = document.querySelector('#filter');
 const count = document.querySelector('#task-count');
 const status = document.querySelector('#status');
 const sync = document.querySelector('#sync');
+
+const ACTIONS = {
+  TOGGLE: 'toggle',
+  DELETE: 'delete'
+}
 
 function render() {
 
@@ -25,15 +30,52 @@ function render() {
     return;
   }
 
-  // TP 2 - DOM : afficher les tâches filtrées sans utiliser innerHTML.
+  for (const task of visibleTasks) {
+    const li = document.createElement('li')
+    li.dataset.id = task.id
+    li.className = task.done ? 'done' : ''
+
+    const chk = document.createElement('input')
+    chk.type = 'checkbox'
+    chk.checked = task.done
+    chk.dataset.action = ACTIONS.TOGGLE
+    chk.setAttribute('aria-label', `Terminer la tâche ${task.title}`)
+
+
+    const span = document.createElement('span')
+    span.className = 'title'
+    span.textContent = task.title
+
+    const deleteButton = document.createElement('button')
+    deleteButton.className = 'delete'
+    deleteButton.dataset.action = ACTIONS.DELETE
+    deleteButton.textContent = 'Delete'
+    deleteButton.setAttribute('aria-label', `Supprimer la tâche ${task.title}`)
+
+
+    li.append(chk, span, deleteButton)
+    list.append(li)
+  }
 
 }
 
 form.addEventListener('submit', event => {
   event.preventDefault();
+  try {
+    state.tasks = addTask(state.tasks, input.value)
+    input.value = ''
+    status.textContent = 'Tâche ajoutée'
+    input.focus()
+    render()
+  } catch (err) {
+    status.textContent = err.message
+  }
+
 });
 
 filter.addEventListener('change', event => {
+  state.filter = filter.value
+  render()
 });
 
 sync.addEventListener('click', async () => {
@@ -44,10 +86,27 @@ sync.addEventListener('click', async () => {
 list.addEventListener('click', event => {
   event.preventDefault();
 
-  // TP 2 - toggle task
+  const item = event.target.closest('li[data-id]');
+  const action = event.target.dataset.action;
+
+  console.log(item, action)
+
+  if (item && action) {
+    switch (action) {
+      case ACTIONS.TOGGLE:
+        state.tasks = toggleTask(state.tasks, item.dataset.id)
+        status.textContent = 'Tâche mise à jour'
+        render()
+        break;
+      case ACTIONS.DELETE:
+        state.tasks = removeTask(state.tasks, item.dataset.id)
+        status.textContent = 'Tâche supprimée'
+        render()
+        break;
+    }
+  }
 
   // TP 5 - sauvegarder après chaque modification.
-
 });
 
 
