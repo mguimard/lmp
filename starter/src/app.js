@@ -15,18 +15,18 @@ const ACTIONS = {
   DELETE: 'delete'
 }
 
-function render() {
+export function render(ul = list) {
 
   // Mettre à jour le compteur et prévoir un état vide.
   const visibleTasks = filterTasks(state.tasks, state.filter);
   count.textContent = String(countRemaining(state.tasks));
-  list.replaceChildren();
+  ul.replaceChildren();
 
   if (!visibleTasks.length) {
     const empty = document.createElement('li');
     empty.className = 'empty';
     empty.textContent = 'Aucune tâche pour le moment.';
-    list.append(empty);
+    ul.append(empty);
     return;
   }
 
@@ -54,9 +54,8 @@ function render() {
 
 
     li.append(chk, span, deleteButton)
-    list.append(li)
+    ul.append(li)
   }
-
 }
 
 form.addEventListener('submit', event => {

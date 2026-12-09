@@ -60,7 +60,7 @@ export function removeTask(tasks, id) {
 
 export function filterTasks(tasks, filter) {
   //filter: all, done, active
-  if (filter === 'all') {
+  if (filter === 'all' || (filter !== 'active' && filter !== 'done')) {
     return [...tasks]
   }
 
