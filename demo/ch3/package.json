@@ -1,0 +1,15 @@
+{
+  "name": "ch3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test *.test.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "esmock": "^3.0.0",
+    "sinon": "^22.1.0"
+  }
+}
