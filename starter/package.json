@@ -8,11 +8,13 @@
     "build": "webpack --mode production",
     "build:dev": "webpack --mode development --watch",
     "serve": "serve ./dist -l 8080",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@babel/preset-env": "^7.26.0",
+    "@eslint/js": "^10.0.1",
     "babel-loader": "^9.2.1",
     "core-js": "^3.39.0",
     "css-loader": "^7.1.5",
@@ -24,6 +26,7 @@
     "style-loader": "^4.0.0",
     "ts-loader": "^9.6.2",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
     "webpack": "^5.97.1",
     "webpack-cli": "^6.0.1"
   }

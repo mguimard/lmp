@@ -3,7 +3,7 @@ import "../styles.css";
 import { fetchTasks } from "./api.js";
 import { formatDate } from "./format.js";
 import { loadTasks, saveTasks } from "./storage.js";
-import { addTask, countRemaining, filterTasks, removeTask, toggleTask } from "./tasks.js";
+import { addTask, countRemaining, filterTasks, removeTask, toggleTask } from "./tasks.ts";
 import { add } from "./utils.ts";
 
 console.log(add(1,2));
