@@ -46,9 +46,8 @@ export default (env, argv) => {
 
     plugins: [
       new webpack.DefinePlugin({
-        APP_CONFIG: JSON.stringify({
-          isProduction
-        })
+        APP_PRODUCTION: JSON.stringify(isProduction),
+        APP_BACKEND_URL: JSON.stringify(isProduction ? 'https://my-taskflow-app.net/api' : 'http://localhost:8000/api')
       })
     ]
   };

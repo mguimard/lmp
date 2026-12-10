@@ -11,7 +11,7 @@
  * ```
  */
 export function normalizeTitle(title) {
-  return String(title ?? '').trim().replace(/\s+/g, ' ');
+  return String(title ?? "").trim().replace(/\s+/g, " ");
 }
 
 /**
@@ -23,15 +23,15 @@ export function normalizeTitle(title) {
  * @returns a copy of the given array with the new task
  */
 export function addTask(tasks, title, now = new Date()) {
-  const clean = normalizeTitle(title)
-  if (!clean) throw new Error("Titre obligatoire")
+  const clean = normalizeTitle(title);
+  if (!clean) throw new Error("Titre obligatoire");
 
   return [...tasks, {
     id: crypto.randomUUID(),
     title: clean,
     done: false,
     createdAt: now.toISOString()
-  }]
+  }];
 }
 
 /**
@@ -47,7 +47,7 @@ export function countRemaining(tasks) {
 export function toggleTask(tasks, id) {
   return tasks.map((t) => {
     if (t.id === id) {
-      return { ...t, done: !t.done }
+      return { ...t, done: !t.done };
     } else {
       return t;
     }
@@ -60,11 +60,11 @@ export function removeTask(tasks, id) {
 
 export function filterTasks(tasks, filter) {
   //filter: all, done, active
-  if (filter === 'all' || (filter !== 'active' && filter !== 'done')) {
-    return [...tasks]
+  if (filter === "all" || (filter !== "active" && filter !== "done")) {
+    return [...tasks];
   }
 
-  const done = filter === 'done';
+  const done = filter === "done";
   return tasks.filter(t => t.done === done);
 }
 
