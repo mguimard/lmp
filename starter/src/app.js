@@ -1,5 +1,5 @@
 import { fetchTasks } from './api.js';
-import { loadTasks } from './storage.js';
+import { loadTasks, saveTasks } from './storage.js';
 import { addTask, countRemaining, filterTasks, removeTask, toggleTask } from './tasks.js';
 
 const state = { tasks: loadTasks(), filter: 'all' };
@@ -42,7 +42,6 @@ export function render(ul = list) {
     chk.dataset.action = ACTIONS.TOGGLE
     chk.setAttribute('aria-label', `Terminer la tâche ${task.title}`)
 
-
     const span = document.createElement('span')
     span.className = 'title'
     span.textContent = task.title
@@ -50,9 +49,8 @@ export function render(ul = list) {
     const deleteButton = document.createElement('button')
     deleteButton.className = 'delete'
     deleteButton.dataset.action = ACTIONS.DELETE
-    deleteButton.textContent = 'Delete'
+    deleteButton.textContent = 'Supprimer'
     deleteButton.setAttribute('aria-label', `Supprimer la tâche ${task.title}`)
-
 
     li.append(chk, span, deleteButton)
     ul.append(li)
@@ -63,6 +61,7 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   try {
     state.tasks = addTask(state.tasks, input.value)
+    saveTasks(state.tasks)
     input.value = ''
     status.textContent = 'Tâche ajoutée'
     input.focus()
@@ -105,11 +104,13 @@ list.addEventListener('click', event => {
     switch (action) {
       case ACTIONS.TOGGLE:
         state.tasks = toggleTask(state.tasks, item.dataset.id)
+        saveTasks(state.tasks)
         status.textContent = 'Tâche mise à jour'
         render()
         break;
       case ACTIONS.DELETE:
         state.tasks = removeTask(state.tasks, item.dataset.id)
+        saveTasks(state.tasks)
         status.textContent = 'Tâche supprimée'
         render()
         break;
@@ -125,12 +126,20 @@ list.addEventListener('click', event => {
 
 render();
 
+console.log(APP_CONFIG)
+
 // SSE 
 const sse = new EventSource('http://localhost:8000/api/events')
 
 sse.addEventListener('task-updated', (event) => {
   const data = JSON.parse(event.data)
   state.tasks = [...state.tasks, data.task]
+  saveTasks(state.tasks)
   render()
 })
 
+// Service worker
+if ('serviceWorker' in navigator)
+  navigator.serviceWorker.register('./sw.js').catch(() => {
+    status.textContent = 'Mode hors ligne indisponible.';
+  });

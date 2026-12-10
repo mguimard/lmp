@@ -1,26 +1,14 @@
-// TP 5 - Stockage côté client.
 const KEY = 'taskflow.tasks';
 
 export function loadTasks() {
-  // TODO : lire KEY dans localStorage, parser le JSON et retourner []
-  // si la valeur est absente, invalide ou n'est pas un tableau.
-  return [
-    {
-      id: crypto.randomUUID(),
-      title: 'Do this',
-      done: false,
-      createdAt: new Date().toISOString()
-    },
-    {
-      id: crypto.randomUUID(),
-      title: 'Do that',
-      done: true,
-      createdAt: new Date().toISOString()
-    }
-  ];
+  try {
+    const tasks = JSON.parse(localStorage.getItem(KEY))
+    return Array.isArray(tasks) ? tasks : []
+  } catch (err) {
+    return []
+  }
 }
 
 export function saveTasks(tasks) {
-  // TODO : sérialiser tasks dans localStorage sous KEY.
-  void tasks;
+  localStorage.setItem(KEY, JSON.stringify(tasks))
 }
