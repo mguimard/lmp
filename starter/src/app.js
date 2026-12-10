@@ -1,4 +1,7 @@
+import "../styles.css";
+
 import { fetchTasks } from "./api.js";
+import { formatDate } from "./format.js";
 import { loadTasks, saveTasks } from "./storage.js";
 import { addTask, countRemaining, filterTasks, removeTask, toggleTask } from "./tasks.js";
 
@@ -44,7 +47,7 @@ export function render(ul = list) {
 
     const span = document.createElement("span");
     span.className = "title";
-    span.textContent = task.title;
+    span.textContent = task.title + " - " + (task.createdAt ? formatDate(task.createdAt) : "?");
 
     const deleteButton = document.createElement("button");
     deleteButton.className = "delete";
@@ -126,7 +129,7 @@ list.addEventListener("click", event => {
 
 render();
 
-console.log('Production build', APP_PRODUCTION);
+console.log("Production build", APP_PRODUCTION);
 
 // SSE 
 const sse = new EventSource(`${APP_BACKEND_URL}/events`);
@@ -139,7 +142,7 @@ sse.addEventListener("task-updated", (event) => {
 });
 
 // Service worker
-if ("serviceWorker" in navigator)
+if ("serviceWorker" in navigator && APP_PRODUCTION)
   navigator.serviceWorker.register("./sw.js").catch(() => {
     status.textContent = "Mode hors ligne indisponible.";
   });

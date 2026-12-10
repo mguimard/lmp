@@ -1,13 +1,20 @@
 <!doctype html>
 <html lang="fr">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="TaskFlow, projet fil rouge de la formation JavaScript">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css">
   <title>TaskFlow - projet stagiaire</title>
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';
+                   script-src 'self';
+                   style-src 'self' 'unsafe-inline';
+                   connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 <%= domains %>;">
+
 </head>
+
 <body>
   <main class="app-shell">
     <header>
@@ -42,4 +49,5 @@
   </main>
   <script src="dist/app.js" defer></script>
 </body>
+
 </html>

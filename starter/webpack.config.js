@@ -1,4 +1,5 @@
 
+import HtmlWebpackPlugin from 'html-webpack-plugin';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import webpack from 'webpack';
@@ -35,6 +36,7 @@ export default (env, argv) => {
               presets: [[
                 '@babel/preset-env',
                 {
+                  debug: true,
                   targets: '> 0.5%, last 2 versions, Firefox ESR, not dead',
                   useBuiltIns: 'usage',
                   corejs: '3'
@@ -54,6 +56,12 @@ export default (env, argv) => {
       new webpack.DefinePlugin({
         APP_PRODUCTION: JSON.stringify(isProduction),
         APP_BACKEND_URL: JSON.stringify(isProduction ? 'https://my-taskflow-app.net/api' : 'http://localhost:8000/api')
+      }),
+      new HtmlWebpackPlugin({
+        template: 'index.html',
+        templateParameters: {
+          domains: 'http://domain1.com http://localhost:8080'
+        }
       })
     ]
   };
