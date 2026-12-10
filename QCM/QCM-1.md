@@ -15,6 +15,8 @@ let resultat = (a > 5 && b < 3) || a === 10;
 - C. `10`
 - D. `undefined`
 
+Réponse A
+
 **Question 2 – Instructions et mots-clés**
 
 Quel mot-clé permet de déclarer une variable dont la valeur ne peut pas être réaffectée ?
@@ -23,6 +25,8 @@ Quel mot-clé permet de déclarer une variable dont la valeur ne peut pas être 
 - B. `let`
 - C. `const`
 - D. `static`
+
+Réponse C
 
 **Question 3 – Fonctions**
 
@@ -41,6 +45,8 @@ console.log(multiplier(5));
 - C. `undefined`
 - D. `NaN`
 
+Réponse B
+
 **Question 4 – Objets internes**
 
 Quelle méthode permet de convertir une chaîne JSON en objet JavaScript ?
@@ -49,6 +55,8 @@ Quelle méthode permet de convertir une chaîne JSON en objet JavaScript ?
 - B. `JSON.parse()`
 - C. `Object.convert()`
 - D. `JSON.object()`
+
+Réponse B
 
 **Question 5 – DOM (Document Object Model)**
 
@@ -59,6 +67,8 @@ Quelle instruction permet de sélectionner un élément HTML ayant l'identifiant
 - C. `document.createElement("titre")`
 - D. `document.getTagName("titre")`
 
+Réponse A
+
 **Question 6 – Gestion des événements**
 
 Quelle méthode permet d'ajouter un gestionnaire d'événement à un élément HTML ?
@@ -67,6 +77,8 @@ Quelle méthode permet d'ajouter un gestionnaire d'événement à un élément H
 - B. `attachEventListener()`
 - C. `addEventListener()`
 - D. `onEvent()`
+
+Réponse C
 
 **Question 7 – Programmation orientée objet**
 
@@ -77,6 +89,8 @@ Quel est le rôle du mot-clé `extends` dans une classe JavaScript ?
 - C. Créer une fonction anonyme.
 - D. Empêcher la modification d'un objet.
 
+Réponse B
+
 **Question 8 – Évolutions depuis ES5.1**
 
 Quelle fonctionnalité a été introduite avec ES6 (ES2015) ?
@@ -85,3 +99,5 @@ Quelle fonctionnalité a été introduite avec ES6 (ES2015) ?
 - B. Les variables déclarées avec `var`.
 - C. Les fonctions fléchées (`=>`).
 - D. L'instruction `if`.
+
+Réponse C
