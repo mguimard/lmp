@@ -4,6 +4,9 @@ import { fetchTasks } from "./api.js";
 import { formatDate } from "./format.js";
 import { loadTasks, saveTasks } from "./storage.js";
 import { addTask, countRemaining, filterTasks, removeTask, toggleTask } from "./tasks.js";
+import { add } from "./utils.ts";
+
+console.log(add(1,2));
 
 const state = { tasks: loadTasks(), filter: "all" };
 const form = document.querySelector("#task-form");

@@ -7,7 +7,7 @@
     "check": "node --check src/tasks.js && node --check src/storage.js && node --check src/api.js && node --check src/app.js",
     "build": "webpack --mode production",
     "build:dev": "webpack --mode development --watch",
-    "serve": "serve . -l 8080",
+    "serve": "serve ./dist -l 8080",
     "lint": "eslint ."
   },
   "devDependencies": {
@@ -22,6 +22,8 @@
     "jsdom": "^31.0.1",
     "serve": "^14.2.4",
     "style-loader": "^4.0.0",
+    "ts-loader": "^9.6.2",
+    "typescript": "^5.9.3",
     "webpack": "^5.97.1",
     "webpack-cli": "^6.0.1"
   }

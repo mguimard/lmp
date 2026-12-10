@@ -46,6 +46,17 @@ export default (env, argv) => {
           }
         },
         {
+          test: /\.ts$/,
+          exclude: /node_modules/,
+          use: {
+            loader: 'ts-loader',
+              options: {
+                transpileOnly: true,
+                compilerOptions: { noEmit: false }
+              }
+            }
+        },
+        {
           test: /\.css$/,
           use: ['style-loader', 'css-loader']
         }
